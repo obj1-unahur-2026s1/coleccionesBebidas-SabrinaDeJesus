@@ -13,4 +13,37 @@ describe "Tests de Tito" {
     tito.consumir(10, whisky)
     assert.equals(10, tito.dosisConsumida())
   }
+
+  test "La velocidad de Tito es 2520 si consume 1200 de coctel de Licuado de Frutas y Whisky" {
+    licuadoDeFrutas.agregarNutriente(100)
+    licuadoDeFrutas.agregarNutriente(200)
+    coctel.agregarBebida(licuadoDeFrutas)
+    coctel.agregarBebida(aguaSaborizada)
+    tito.consumir(1200, coctel)
+    assert.equals(2520, tito.velocidad())
+  }
+
+  test "La velocidad de Tito es 2730 si toma un coctel de Licuado con más ingedientes" {
+    licuadoDeFrutas.agregarNutriente(100)
+    licuadoDeFrutas.agregarNutriente(200)
+    licuadoDeFrutas.agregarNutriente(25)
+    coctel.agregarBebida(licuadoDeFrutas)
+    coctel.agregarBebida(aguaSaborizada)
+    tito.consumir(1200, coctel)
+    assert.equals(2730, tito.velocidad())
+  }
+
+  test "El Coctel puede contener Whisky y Agua Saborizada con Whisky" {
+    coctel.agregarBebida(whisky)
+    coctel.agregarBebida(aguaSaborizada)
+    tito.consumir(1200, coctel)
+    assert.equals(2, tito.rendimiento())
+  }
+
+  test "El Coctel no puede contener Agua Saborizada con Coctel(Bucle infinito)" {
+    coctel.agregarBebida(aguaSaborizada)
+    coctel.agregarBebida(coctel)
+    tito.consumir(1200, coctel)
+    assert.equals(2, tito.rendimiento())    
+  }
 }
